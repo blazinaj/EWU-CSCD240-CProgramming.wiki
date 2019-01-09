@@ -36,12 +36,11 @@ Example:
 ***
 ## `ls [options] [file]`
 - lists directory contents (including subdirectories)
-- output: `[permissions] [links] [owner] [group] [size] [last modified date] [name]`
+- output: `[type][permissions] [number of hardlinks] [owner] [group] [size] [last modified date] [name]`
 ### `ls -l` 
 - gives detailed information for everything in directory
 ### `ls -l [file]` 
 - gives all information for a particular file or directory
-
 
 ### `ls -al` 
 - `-a` option shows hidden files
@@ -56,8 +55,19 @@ Example:
 ### the very first letter in the permissions 
 - `-` == file
 - `d` == directory
-- `l` == link
+- `l` == symbolic link
 ### date is ALWAYS last modification date, there is no creation date!!
 
+***
+## links
+- soft links are like a shortcut in windows //wiki note: ambiguous definition from instructor. Needs clarification//
+- ls -l shows the amount of HARD LINKS
+### Soft Links (Symbolic Links)
+- `ln -s fileName linkName` **NOTE THE `-s` OPTION!!**
+- if the source file is deleted then the soft link is broken
+- **works for files and directories**
 
-
+### Hard Links
+- `ln fileName linkName` **NOTE NO `-s` OPTION!**
+- One difference between hardlink and softlink, if you delete source file the hardlink still exists
+- Source file now at least has count of 2, if you delete source file and there is a hardlink still, that count goes to 1
