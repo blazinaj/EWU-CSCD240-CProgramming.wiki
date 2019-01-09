@@ -36,11 +36,28 @@ Example:
 ***
 ## `ls [options] [file]`
 - lists directory contents (including subdirectories)
+- output: `[permissions] [links] [owner] [group] [size] [last modified date] [name]`
 ### `ls -l` 
 - gives detailed information for everything in directory
 ### `ls -l [file]` 
 - gives all information for a particular file or directory
 
-- output: `[permissions] [links] [owner] [group] [size] [last modified date] [name]`
+
 ### `ls -al` 
 - `-a` option shows hidden files
+
+### A single ls command can be used for multiple files/directories
+- `ls -l file1 file2`
+- `ls ~ FILE .` == will show all files in home directory, FILE directory, and current directory
+
+### The Total: [number] at the top of the output shows how many blocks of memory
+- a block of disk space is either 512 or 1024 bytes
+
+### the very first letter in the permissions 
+- `-` == file
+- `d` == directory
+- `l` == link
+### date is ALWAYS last modification date, there is no creation date!!
+
+
+
